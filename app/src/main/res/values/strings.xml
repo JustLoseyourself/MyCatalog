@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">MyCatalog</string>
+    <string name="search_hint">Search books...</string>
+    <string name="clear_search">Clear</string>
+    <string name="empty_state">No books found</string>
+    <string name="error_state">Something went wrong: %1$s</string>
+    <string name="retry">Retry</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="back">Back</string>
+    <string name="category_label">Category</string>
+    <string name="price_label">Price</string>
+    <string name="rating_label">Rating</string>
 </resources>

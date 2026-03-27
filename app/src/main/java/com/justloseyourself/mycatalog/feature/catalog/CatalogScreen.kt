@@ -36,6 +36,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.res.stringResource
+import com.justloseyourself.mycatalog.R
 import com.justloseyourself.mycatalog.core.designsystem.MyCatalogTheme
 import com.justloseyourself.mycatalog.core.designsystem.Spacing
 import com.justloseyourself.mycatalog.data.model.BookItem
@@ -51,7 +53,7 @@ fun CatalogScreen(
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text("MyCatalog") }) }
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) }
     ) { innerPadding ->
         when (val state = uiState) {
             is CatalogUiState.Loading -> {
@@ -65,9 +67,9 @@ fun CatalogScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text("Something went wrong: ${state.message}")
+                    Text(stringResource(R.string.error_state, state.message))
                     Spacer(Modifier.height(Spacing.md))
-                    Button(onClick = viewModel::retry) { Text("Retry") }
+                    Button(onClick = viewModel::retry) { Text(stringResource(R.string.retry)) }
                 }
             }
             is CatalogUiState.Success -> {
@@ -76,12 +78,12 @@ fun CatalogScreen(
                     OutlinedTextField(
                         value = state.searchQuery,
                         onValueChange = viewModel::onSearchQueryChanged,
-                        label = { Text("Search books...") },
+                        label = { Text(stringResource(R.string.search_hint)) },
                         singleLine = true,
                         trailingIcon = {
                             if (state.searchQuery.isNotBlank()) {
                                 IconButton(onClick = { viewModel.onSearchQueryChanged("") }) {
-                                    Icon(Icons.Default.Clear, contentDescription = "Clear")
+                                    Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.clear_search))
                                 }
                             }
                         },
@@ -92,7 +94,7 @@ fun CatalogScreen(
 
                     if (state.books.isEmpty()) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("No books found")
+                            Text(stringResource(R.string.empty_state))
                         }
                     } else {
                         LazyColumn(modifier = Modifier.fillMaxSize()) {
@@ -150,7 +152,7 @@ private fun BookCard(
             IconButton(onClick = onFavoriteClick) {
                 Icon(
                     if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                    contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
+                    contentDescription = stringResource(if (isFavorite) R.string.remove_from_favorites else R.string.add_to_favorites),
                     tint = if (isFavorite) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
