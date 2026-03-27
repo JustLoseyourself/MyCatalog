@@ -13,8 +13,13 @@ class DefaultCatalogRepository @Inject constructor(
     private val favoritesDataSource: FavoritesDataSource
 ) : CatalogRepository {
 
-    override suspend fun getBooks(): List<BookItem> =
-        catalogDataSource.getBooks()
+    // check for cache
+    private var cachedBooks: List<BookItem>? = null
+
+    override suspend fun getBooks(): List<BookItem> {
+        cachedBooks?.let { return it }
+        return catalogDataSource.getBooks().also { cachedBooks = it }
+    }
 
     override val favoriteIds: Flow<Set<String>> =
         favoritesDataSource.favoriteIds
